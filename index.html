@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Intelligent Task Planner</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            text-align: center;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            margin: 50px auto;
+            width: 50%;
+            border-radius: 10px;
+        }
+        input, button {
+            padding: 10px;
+            margin: 10px;
+            width: 80%;
+        }
+        .schedule {
+            text-align: left;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>AI Intelligent Task Planner</h2>
+
+    <form method="POST">
+        <input type="text" name="subject" placeholder="Subject" required><br>
+        <input type="number" name="units" placeholder="Units" required><br>
+        <input type="date" name="deadline" required><br>
+        <input type="number" name="hours" placeholder="Hours per day" required><br>
+        <button type="submit">Generate Schedule</button>
+    </form>
+
+    {% if schedule %}
+    <div class="schedule">
+        <h3>Generated Schedule:</h3>
+        {% for day in schedule %}
+            <p><b>{{ day.date }}</b></p>
+            <ul>
+                {% for task in day.tasks %}
+                    <li>{{ task }}</li>
+                {% endfor %}
+            </ul>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
